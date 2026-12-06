@@ -1,3 +1,4 @@
+@php($portraitUrl = url('/eurox.jpg').'?v='.hash_file('sha256', public_path('eurox.jpg')))
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,12 +10,12 @@
     <meta name="theme-color" content="#135f70">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preload" href="/eurox.jpg" as="image" fetchpriority="high">
+    <link id="profile-portrait" rel="preload" href="{{ $portraitUrl }}" as="image" fetchpriority="high">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Euro Fuenmayor | Senior Developer">
     <meta property="og:description" content="Laravel, Vue, ServiceNow and embedded systems engineering portfolio.">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ url('/eurox.jpg') }}">
+    <meta property="og:image" content="{{ $portraitUrl }}">
     <meta name="twitter:card" content="summary_large_image">
     <title>Euro Fuenmayor | Senior Developer</title>
     <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Person', 'name' => 'Euro Dario Fuenmayor Contreras', 'url' => url('/'), 'jobTitle' => 'Senior Developer', 'sameAs' => ['https://github.com/eurox', 'https://www.linkedin.com/in/euro-fuenmayor'], 'knowsAbout' => ['Laravel', 'Vue.js', 'ServiceNow', 'Embedded systems', 'Electronics engineering']], JSON_UNESCAPED_SLASHES) !!}</script>

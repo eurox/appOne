@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import { messages } from './messages'
 
+const portraitUrl = document.getElementById('profile-portrait')?.href ?? '/eurox.jpg'
 const theme = useTheme()
 const locale = ref(localStorage.getItem('portfolio-locale') || 'en')
 const isDark = ref(localStorage.getItem('portfolio-theme') !== 'light')
@@ -39,7 +40,7 @@ onMounted(() => {
     <v-app-bar class="site-header" flat height="72">
       <div class="header-inner">
         <router-link class="brand" to="/profile" aria-label="Euro Fuenmayor - Home">
-          <img class="brand-portrait" :src="'/eurox.jpg'" alt="" width="44" height="44">
+          <img class="brand-portrait" :src="portraitUrl" alt="" width="44" height="44">
           <span><strong>Euro Fuenmayor</strong><small>Senior Developer</small></span>
         </router-link>
 

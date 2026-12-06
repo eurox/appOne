@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, reactive, ref } from 'vue'
+const portraitUrl = document.getElementById('profile-portrait')?.href ?? '/eurox.jpg'
 
 const props = defineProps({ t: { type: Object, required: true }, locale: { type: String, required: true } })
 
@@ -145,7 +146,7 @@ async function submitContact() {
       <v-card class="legacy-profile-card">
         <v-card-actions class="legacy-profile-actions"><v-spacer /><v-btn icon="mdi-close" :aria-label="t.closeProfile" @click="legacyProfile = false" /></v-card-actions>
         <div class="legacy-profile-header">
-          <img :src="'/eurox.jpg'" alt="Euro Dario Fuenmayor Contreras">
+          <img :src="portraitUrl" alt="Euro Dario Fuenmayor Contreras">
           <h2>Euro Dario Fuenmayor Contreras</h2>
           <h3>Senior Developer</h3>
           <p>{{ t.legacyEducation }}</p>
